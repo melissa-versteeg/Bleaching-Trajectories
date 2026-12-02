@@ -24,18 +24,49 @@ library(parameters)
 library(ggdag)
 library(dagitty)
 library(see)
+library(glmmTMB)
+library(lme4)
 library(performance)
 library(bayestestR)
 
 # Data ####
-TempData_15 <- # Please import file and change the name of dataframe to align with model code
+# Please import Bleaching_Trajectories file and change name to align with subsequent code
+TempData_15 <- Bleaching_Trajectories
+colnames(TempData_15)
 
-# scaled and centred to aid convergence and model comparisons
+# Definitions
+#> ID:              Unique identifier of individual sea anemones.
+#> Reef:            Categorical location reference. Identifier nesting structure 
+#> of anemones per reef site.	
+#> Anemone_Depth:   Water depth at the level of the anemone oral disc, in meters (m).
+#> Species:         Categorisation of the identity of the mutualistic resident 
+#> species (A. perideraion or A. percula).
+#> Startsize:       Anemone size estimate using oral disc area calculation, in 
+#> meters square(m2).
+#> Anem_Mean:       Average water temperature at each individual anemone during 
+#> study period, in degrees Celsius (°C).
+#> Lat:             Latitude measure of spatial location of individual sea anemone, 
+#> used to define microclusters.	
+#> Lon:             Longitudinal measure of spatial location of individual sea anemone, 
+#> used to define microclusters.	
+#> Microcluster:    Spatial categorisation to identify spatially nested neighbourhoods 
+#> within reef sites. 
+#> ChangeColour:    Indication of the colour difference, calculating from the 
+#> scores at the start and end of the study.
+#> EndColour_Num:	  Anemone colouration score by the end of the study, measured 
+#> with Coral Watch Colour Charts.
+#> StartColour_Num:	Anemone colouration score at the start of the study, measured 
+#> with Coral Watch Colour Charts.
+#> ChangeCat:	      Bleaching trajectory of each anemone throughout the study period. 
+#> Categories included colour loss (i.e. bleaching), colour stability, or colour gain (i.e. recovery).
+
+
+# Scaled and centred to aid convergence and model comparisons
 TempData_15$StartColour_Num_scl <- scale(TempData_15$StartColour_Num, center=TRUE, scale=TRUE) 
 TempData_15$Anemone_Depth_scl <- scale(TempData_15$Anemone_Depth, center=TRUE, scale=TRUE)
 TempData_15$Startsize_scl <- scale(TempData_15$Startsize, center=TRUE, scale=TRUE)
 TempData_15$Anem_Mean_scl <- scale(TempData_15$Anem_Mean, center=TRUE, scale=TRUE)
-
+TempData_15$Species <- factor(TempData_15$Species)
 
 # Bayesian Models ####
 ## Model 1- Depth and Size ####
@@ -231,6 +262,7 @@ Fig1A_c <- size_grid %>%
     legend.title = element_text(size = 12),
     legend.text = element_text(size = 12)
   )
+
 
 ## Model 1, Figure 1B ####
 ### Contrasts Size ####
@@ -671,7 +703,8 @@ Fig2B_c <- depth_contr_model_1 %>%
     plot.margin = margin(t = 0, r = 0, b = 10, l = 10, unit = "pt"),
     legend.title = element_text(family = "sans", size = 12),
     legend.text = element_text(family = "sans", size = 12)
-  ) 
+  )
+
 ### Depth Contrast Tables ####
 depth_contr_model_1_tbl <- depth_contr_model_1 %>%
   group_by(ChangeCat, Contrast) %>%
@@ -1746,3 +1779,48 @@ Fig5C_c <- depth_species_contr_model_3 %>%
     legend.title = element_text(family = "sans", size = 12),
     legend.text = element_text(family = "sans", size = 12)
   ) 
+
+# References ####
+
+#> Barrett, M. (2025). ‘ggdag: Analyze and Create Elegant Directed Acyclic Graphs.’ 
+#>    Version 0.2.13.9000. URL: https://github.com/r-causal/ggdag 
+#> Bürkner, P.C., Gabry, J., Kay, M., and Vehtari, A. (2024). ‘posterior: Tools 
+#>    for working with posterior distributions.’ Version 1.6.0. URL: 
+#>    https://mc-stan.org/posterior/
+#> Bürkner, P.C. (2017). ‘brms: An R package for Bayesian multilevel models using 
+#>    Stan’, Journal of Statistical Software, 80(1), pp. 1-28.
+#> Bürkner, P.C. (2018). ‘Advanced Bayesian multilevel modeling with the R 
+#>    package brms’, The R Journal, 10, pp. 395–411.
+#> Bürkner, P.C. (2021). ‘Bayesian item response modeling in R with brms and 
+#>    Stan’, Journal of Statistical Software, 100(5), pp. 1-54.
+#> Gabry, J., and Mahr, T. (2025). ‘bayesplot: Plotting for Bayesian models.’ 
+#>    Version 1.13.0. URL: https://mc-stan.org/bayesplot/
+#> Grün, B. (2025). ‘CRAN Task View: Cluster Analysis & Finite Mixture Models.’
+#>    Version 2025-08-18. URL: https://CRAN.R-project.org/view=Cluster 
+#> Kay, M. (2024). ‘tidybayes: Tidy data and geoms for Bayesian models.’ 
+#>    Version 3.0.7. URL: http://mjskay.github.io/tidybayes/
+#> Lenth, R. (2025). ‘emmeans: Estimated marginal means, aka least-squares means.’ 
+#>    Version 1.10.3. URL: https://CRAN.R-project.org/package=emmeans  
+#> Lüdecke, D. (2018). ‘ggeffects: Tidy data frames of marginal effects from 
+#>    regression models’, Journal of Open Source Software, 3(26), pp. 772. 
+#> Lüdecke, D., Ben-Shachar, M., Patil, I. and Makowski, D. (2020). ‘Extracting, 
+#>    computing and exploring the parameters of statistical models using R’, 
+#>    Journal of Open Source Software, 5(53), pp. 2445.
+#> Makowski, D., Ben-Shachar, M. and Lüdecke, D. (2019). ‘bayestestR: Describing 
+#>    effects and their uncertainty, existence and significance within the 
+#>    Bayesian framework’, Journal of Open Source Software, 4, pp. 1541. 
+#> Plummer, M., Best, N., Cowles, K. and Vines, K. (2006). ‘CODA: Convergence 
+#>    diagnosis and output analysis for MCMC’, R News, 6(1), pp. 7–11. 
+#> Textor, J., van der Zander, B., Gilthorpe, M.K., Liśkiewicz, M., and Ellison, 
+#>    G.T.H. (2016). ‘Robust causal inference using directed acyclic graphs: the 
+#>    R package “dagitty”’, International Journal of Epidemiology, 45(6), 
+#>    pp. 1887–1894.
+#> Vehtari, A., Gabry, J., Magnusson, M., Yao, Y., Bürkner, P., Paananen, T., 
+#>    and Gelman, A. (2024). ‘loo: Efficient leave-one-out cross-validation and 
+#>    WAIC for Bayesian models’. Version 2.8.0. URL: https://mc-stan.org/loo/
+#> Wickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L.D., François, R., 
+#>    Grolemund, G., Hayes, A., Henry, L., Hester, J., Kuhn, M., Pedersen, T.L., 
+#>    Miller, E., Bache, S.M., Müller, K., Ooms, J., Robinson, D., Seidel, D.P., 
+#>    Spinu, V., Takahashi, K., Vaughan, D., Wilke, C., Woo, K., and Yutani, H. 
+#>    (2019). ‘Welcome to the tidyverse’, Journal of Open Source Software, 4(43), 
+#>    pp. 1686.
