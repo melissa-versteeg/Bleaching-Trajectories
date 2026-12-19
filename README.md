@@ -1,7 +1,5 @@
 Title: 		Mutualist identity predicts host bleaching and recovery during a marine heatwave.
-Authors: 	Melissa A. Versteeg, Chancey MacDonald, Isabel Smallegange, Nadia Santodomingo, Theresa Rueger.
-
-[Access this dataset on Github](https://github.com/melissa-versteeg/Bleaching-Trajectories.git)
+Authors: 	Melissa A. Versteeg, Chancey MacDonald, Isabel M. Smallegange, Nadia Santodomingo, Theresa Rueger.
 
 The dataset (Bleaching Trajectories) contains the data, script, references, and descriptions underlying the analysis of host and mutualistic resident species effects on bleaching trajectories of magnificent sea anemones.  
 
@@ -54,4 +52,5 @@ Model 3, Figure 5A: 	The predicted probabilities of anemone bleaching trajectori
 Model 3, Figure 5B: 	The paired contrasts of anemone bleaching trajectories in relation to the interaction between depth and mutualistic resident anemonefish species (between species).
 Model 3, Figure 5C: 	The paired contrasts of anemone bleaching trajectories in relation to the interaction between depth and mutualistic resident anemonefish (within species).
 
+Project environment:	Session information for reproducibility.
 References:		Citations for all packages and tools used.
