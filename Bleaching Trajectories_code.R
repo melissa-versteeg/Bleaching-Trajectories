@@ -1,32 +1,25 @@
+# "Mutualist identity predicts host bleaching and recovery during a marine heatwave."
+
 # Libraries ####
-library(sp)
-library(ggridges)
-library(magrittr)
+library(readr) 
 library(dplyr)
-library(purrr)
 library(forcats)
 library(tidyr)
 library(modelr)
-library(coda)
-library(ggdist)
-library(tidybayes)
 library(ggplot2)
-library(rstan)
-library(brms)
-library(posterior)
-library(distributional)
-library(tidyverse)    
-library(readr)        
-library(loo)          
-library(bayesplot)    
-library(ggeffects)    
-library(parameters)   
-library(ggdag)
+library(ggridges)
+library(ggdist)
 library(dagitty)
 library(see)
-library(glmmTMB)
-library(lme4)
-library(performance)
+library(rstan)
+library(brms)
+library(loo)
+library(posterior)
+library(distributional)
+library(bayesplot) 
+library(tidybayes)
+library(ggeffects)
+library(parameters)
 library(bayestestR)
 
 # Data ####
@@ -61,7 +54,7 @@ colnames(TempData_15)
 #> Categories included colour loss (i.e. bleaching), colour stability, or colour gain (i.e. recovery).
 
 
-# Scaled and centred to aid convergence and model comparisons
+# scaled and centred to aid convergence and model comparisons
 TempData_15$StartColour_Num_scl <- scale(TempData_15$StartColour_Num, center=TRUE, scale=TRUE) 
 TempData_15$Anemone_Depth_scl <- scale(TempData_15$Anemone_Depth, center=TRUE, scale=TRUE)
 TempData_15$Startsize_scl <- scale(TempData_15$Startsize, center=TRUE, scale=TRUE)
@@ -1779,6 +1772,43 @@ Fig5C_c <- depth_species_contr_model_3 %>%
     legend.title = element_text(family = "sans", size = 12),
     legend.text = element_text(family = "sans", size = 12)
   ) 
+
+# Project environment for reproducibility ####
+sessionInfo()
+
+# R version 4.6.1 (2026-06-24 ucrt)
+# Platform: x86_64-w64-mingw32/x64
+# Running under: Windows 11 x64 (build 26300)
+# 
+# Matrix products: default
+#   LAPACK version 3.12.1
+# 
+# locale:
+# [1] LC_COLLATE=English_United Kingdom.utf8  LC_CTYPE=English_United Kingdom.utf8   
+# [3] LC_MONETARY=English_United Kingdom.utf8 LC_NUMERIC=C                           
+# [5] LC_TIME=English_United Kingdom.utf8    
+# 
+# time zone: Asia/Tokyo
+# tzcode source: internal
+# 
+# attached base packages:
+# [1] stats     graphics  grDevices datasets  utils     methods   base     
+# 
+# loaded via a namespace (and not attached):
+#  [1] ggdist_3.3.3         bridgesampling_1.2-1 tensorA_0.36.2.1     tidyr_1.3.2          generics_0.1.4      
+#  [6] renv_1.3.1           stringi_1.8.9        lattice_0.22-9       magrittr_2.0.5       estimability_2.0.0  
+# [11] grid_4.6.1           timechange_0.4.0     RColorBrewer_1.1-3   mvtnorm_1.4-2        Matrix_1.7-5        
+# [16] pkgbuild_1.4.8       backports_1.5.1      gridExtra_2.3.1      Brobdingnag_1.2-9    purrr_1.2.2         
+# [21] brms_2.23.0          QuickJSR_1.11.0      scales_1.4.0         modelr_0.1.11        codetools_0.2-20    
+# [26] abind_1.4-8          cli_3.6.6            rlang_1.3.0          StanHeaders_2.32.10  tools_4.6.1         
+# [31] rstan_2.32.7         inline_0.3.21        parallel_4.6.1       rstantools_2.7.1     checkmate_2.3.4     
+# [36] coda_0.19-4.1        dplyr_1.2.1          ggplot2_4.0.3        gsw_1.2-0            broom_1.0.13        
+# [41] vctrs_0.7.3          posterior_1.7.0      R6_2.6.1             ggridges_0.5.7       emmeans_2.0.5       
+# [46] matrixStats_1.5.0    stats4_4.6.1         lifecycle_1.0.5      lubridate_1.9.5      stringr_1.6.0       
+# [51] pkgconfig_2.0.3      oce_1.8-4            RcppParallel_6.2.1   pillar_1.11.1        gtable_0.3.6        
+# [56] loo_2.10.1           glue_1.8.1           Rcpp_1.1.2           tibble_3.3.1         tidyselect_1.2.1    
+# [61] rstudioapi_0.19.0    farver_2.1.2         bayesplot_1.16.0     patchwork_1.3.2      nlme_3.1-169        
+# [66] compiler_4.6.1       S7_0.2.2             distributional_0.8.1
 
 # References ####
 
